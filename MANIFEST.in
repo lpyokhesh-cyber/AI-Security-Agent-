@@ -1,0 +1,13 @@
+include LICENSE
+include README.md
+include pyproject.toml
+include requirements.txt
+recursive-include security_agent *.py
+recursive-include tests *.py
+recursive-include .github *.yml
+prune .venv
+prune demo_vuln
+prune build
+prune dist
+global-exclude .env .env.* __pycache__ *.py[cod] *.sarif security_report.* url_report.md
+include .env.example

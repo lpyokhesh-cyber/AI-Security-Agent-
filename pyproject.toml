@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yokhesh"
+version = "0.2.0"
+description = "Zero-cost, defensive CLI security auditing agent combining Semgrep, OSV dependency scanning, passive HTTP checks, and OpenAI-compatible LLMs."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = [
+    "security",
+    "appsec",
+    "sast",
+    "semgrep",
+    "osv",
+    "sarif",
+    "cli",
+    "llm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "pydantic>=2.0",
+    "semgrep",
+    "httpx>=0.27.0",
+    "openai>=1.30.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+demo = [
+    "flask>=3.0.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6.0",
+    "build>=1.2.0",
+    "twine>=6.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/lpyokhesh-cyber/AI-Security-Agent-"
+Repository = "https://github.com/lpyokhesh-cyber/AI-Security-Agent-"
+Issues = "https://github.com/lpyokhesh-cyber/AI-Security-Agent-/issues"
+
+[project.scripts]
+yokhesh = "security_agent.cli:app"
+security-agent = "security_agent.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["security_agent*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
